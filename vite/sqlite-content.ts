@@ -47,6 +47,10 @@ function queries(includeDrafts: boolean) {
           FROM event_link WHERE event_slug = e.slug
         ))
       ) ORDER BY e.sort) FROM event e`,
+    certifications: `
+      SELECT json_group_array(json_object(
+        'slug', slug, 'title', title, 'issuer', issuer, 'date', date, 'credentialId', credential_id, 'href', href
+      ) ORDER BY sort) FROM certification`,
     posts: `
       SELECT json_group_array(json_object(
         'slug', slug, 'date', date, 'title', title, 'excerpt', excerpt, 'href', href, 'status', status

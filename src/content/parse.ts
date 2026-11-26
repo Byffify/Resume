@@ -1,5 +1,6 @@
 import type {
   CalendarDate,
+  Certification,
   PortfolioEvent,
   EventKind,
   EventLinkLabel,
@@ -134,6 +135,19 @@ function event(value: unknown, path: string): PortfolioEvent {
   };
 }
 
+function certification(value: unknown, path: string): Certification {
+  const fields = record(value, path);
+  const field = (key: string) => text(fields[key], `${path}.${key}`);
+  return {
+    slug: field("slug"),
+    title: field("title"),
+    issuer: field("issuer"),
+    date: yearMonth(fields.date, `${path}.date`),
+    credentialId: field("credentialId"),
+    href: field("href"),
+  };
+}
+
 function post(value: unknown, path: string): Post {
   const fields = record(value, path);
   const field = (key: string) => text(fields[key], `${path}.${key}`);
@@ -171,6 +185,7 @@ export function parsePortfolio(value: unknown): Portfolio {
     posts: list(fields.posts, "posts", post),
     notes: list(fields.notes, "notes", note),
     skills: list(fields.skills, "skills", skillGroup),
+    certifications: list(fields.certifications, "certifications", certification),
     contacts: list(fields.contacts, "contacts", externalLink),
   };
 }

@@ -3,6 +3,7 @@ import { parsePortfolio } from "./parse.ts";
 
 export type {
   CalendarDate,
+  Certification,
   PortfolioEvent,
   Experience,
   ExternalLink,

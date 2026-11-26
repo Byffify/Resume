@@ -14,6 +14,7 @@ export const SECTIONS: readonly SectionEntry[] = [
   { id: "posts", label: "Posts", heading: "Posts", hasContent: (portfolio) => portfolio.posts.length > 0 },
   { id: "notes", label: "Notes", heading: "Notes", hasContent: (portfolio) => portfolio.notes.length > 0 },
   { id: "skills", label: "Skills", heading: "Skills", hasContent: (portfolio) => portfolio.skills.length > 0 },
+  { id: "certifications", label: "Certifications", heading: "Certifications", hasContent: (portfolio) => portfolio.certifications.length > 0 },
   { id: "contact", label: "Contact", heading: "Contact", hasContent: () => true },
 ];
 

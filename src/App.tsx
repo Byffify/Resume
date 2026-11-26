@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import { Fragment, type ReactNode } from "react";
 import { portfolio, type SectionId } from "./content/index.ts";
 import { TechFocusProvider } from "./interaction/index.ts";
+import { Certifications } from "./sections/certifications/index.ts";
 import { Contact } from "./sections/contact/index.ts";
 import { Events } from "./sections/events/index.ts";
 import { Experience } from "./sections/experience/index.ts";
@@ -16,7 +17,7 @@ import { ThemeProvider } from "./theme/index.ts";
 const sections = visibleSections(portfolio);
 
 export function App() {
-  const { profile, projects, experience, events, posts, notes, skills, contacts } = portfolio;
+  const { profile, projects, experience, events, posts, notes, skills, certifications, contacts } = portfolio;
   const content: Record<SectionId, ReactNode> = {
     projects: <Projects projects={projects} />,
     experience: <Experience experience={experience} />,
@@ -24,6 +25,7 @@ export function App() {
     posts: <Posts posts={posts} />,
     notes: <Notes notes={notes} />,
     skills: <Skills skills={skills} projects={projects} />,
+    certifications: <Certifications certifications={certifications} />,
     contact: <Contact profile={profile} contacts={contacts} />,
   };
 

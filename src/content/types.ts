@@ -59,6 +59,15 @@ export interface PortfolioEvent {
   links: { label: EventLinkLabel; href: string }[];
 }
 
+export interface Certification {
+  slug: string;
+  title: string;
+  issuer: string;
+  date: YearMonth;
+  credentialId: string;
+  href: string;
+}
+
 export type PublishStatus = "draft" | "published";
 
 interface PostFields {
@@ -87,7 +96,8 @@ export interface Portfolio {
   posts: Post[];
   notes: Note[];
   skills: SkillGroup[];
+  certifications: Certification[];
   contacts: ExternalLink[];
 }
 
-export type SectionId = "projects" | "experience" | "events" | "posts" | "notes" | "skills" | "contact";
+export type SectionId = "projects" | "experience" | "events" | "posts" | "notes" | "skills" | "certifications" | "contact";

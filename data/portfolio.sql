@@ -86,6 +86,16 @@ CREATE TABLE event_link (
   sort INTEGER NOT NULL
 );
 
+CREATE TABLE certification (
+  slug TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  issuer TEXT NOT NULL,
+  date TEXT NOT NULL CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]'),
+  credential_id TEXT NOT NULL,
+  href TEXT NOT NULL,
+  sort INTEGER NOT NULL
+);
+
 CREATE TABLE note (
   slug TEXT PRIMARY KEY,
   date TEXT NOT NULL CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]'),
@@ -114,8 +124,8 @@ CREATE TABLE post (
 INSERT INTO profile VALUES (
   'Borworn Kultumyotin',
   'Fullstack developer, third-year IT student at KMUTT',
-  'I build web apps in React and TypeScript, and APIs in Node.js with Express and Prisma. I''m looking for a fullstack internship in 2027.',
-  'B.Sc. Information Technology, since August 2024',
+  'I build web apps in React and TypeScript, and APIs in Node.js with Express and Prisma. I''m looking for a fullstack or backend developer internship in 2027.',
+  'B.Sc. Information Technology, Full-Stack track, Aug 2024 to May 2028 · GPA 3.45',
   'Bangkok',
   'borworn.kultumyotin@gmail.com',
   '/resume.pdf',
@@ -135,11 +145,12 @@ INSERT INTO tech (name) VALUES
   ('React'), ('Vue.js'), ('Tailwind CSS'), ('Figma'),
   ('Node.js'), ('Express'), ('Spring Boot'), ('Prisma'), ('MySQL'),
   ('Git'), ('Docker'), ('Postman'), ('Vercel'), ('Claude Code'),
-  ('Web3'), ('API design'), ('Obsidian'), ('Markdown');
+  ('Web3'), ('Avalanche'), ('API design'), ('Obsidian'), ('Markdown'),
+  ('Bootstrap'), ('Business analysis'), ('Business Model Canvas'), ('Lean Startup'), ('Project planning');
 
 INSERT INTO project VALUES
   ('khonnai', 'Khonnai', 'Startup', 'Co-founder and CTO',
-   'Stock, booking and billing app for small wholesale shops. Co-founded with two partners and piloted with one real shop.', 1),
+   'Stock, reservation and billing app for small SME shops, built by a team of three. Gathered requirements on-site with our pilot shop, designed the UI, built the React and TypeScript frontend, and fixed all 7 issues from the pilot usability test.', 1),
   ('course-registration', 'Course registration system', 'Coursework', 'Backend developer',
    'CRUD API for 9 study plans and course reservations. Team of three, four Agile sprints, deployed with Docker Compose.', 2),
   ('keephub', 'KEEPHUB', 'U-Hackathon 2026', 'Frontend and product spec',
@@ -165,7 +176,8 @@ INSERT INTO project_tech VALUES
   ('course-registration', 'Docker', 5),
   ('keephub', 'React', 1),
   ('keephub', 'Web3', 2),
-  ('keephub', 'API design', 3),
+  ('keephub', 'Avalanche', 3),
+  ('keephub', 'API design', 4),
   ('second-brain', 'Claude Code', 1),
   ('second-brain', 'Obsidian', 2),
   ('second-brain', 'Markdown', 3);
@@ -174,7 +186,8 @@ INSERT INTO skill_group VALUES
   ('Languages', 1),
   ('Frontend', 2),
   ('Backend', 3),
-  ('Tools', 4);
+  ('Tools', 4),
+  ('Product and business', 5);
 
 INSERT INTO skill VALUES
   ('Languages', 'TypeScript', 1),
@@ -186,7 +199,8 @@ INSERT INTO skill VALUES
   ('Frontend', 'React', 1),
   ('Frontend', 'Vue.js', 2),
   ('Frontend', 'Tailwind CSS', 3),
-  ('Frontend', 'Figma', 4),
+  ('Frontend', 'Bootstrap', 4),
+  ('Frontend', 'Figma', 5),
   ('Backend', 'Node.js', 1),
   ('Backend', 'Express', 2),
   ('Backend', 'Spring Boot', 3),
@@ -196,11 +210,15 @@ INSERT INTO skill VALUES
   ('Tools', 'Docker', 2),
   ('Tools', 'Postman', 3),
   ('Tools', 'Vercel', 4),
-  ('Tools', 'Claude Code', 5);
+  ('Tools', 'Claude Code', 5),
+  ('Product and business', 'Business analysis', 1),
+  ('Product and business', 'Business Model Canvas', 2),
+  ('Product and business', 'Lean Startup', 3),
+  ('Product and business', 'Project planning', 4);
 
 INSERT INTO experience (title, org, period, period_short, detail, sort) VALUES
   ('Teaching assistant, SIT Starter Pack', 'KMUTT', 'July 2025 and July 2026', 'Jul 2025, Jul 2026',
-   'Two cohorts, 30+ first-year students in groups of 5 to 6. Taught Python, Git and GitHub, and Design Thinking.', 1);
+   'SIT Starter Pack batches 31 and 32. Taught Python basics and Git and GitHub workflows such as branching and collaborative coding, ran Design Thinking sessions, mentored 30+ first-year students one-on-one, and co-designed lesson plans with the TA team.', 1);
 
 INSERT INTO event VALUES
   ('u-hackathon-2026', '2026-10', 'U-Hackathon 2026', 'Competition', 'Web3',
@@ -210,7 +228,7 @@ INSERT INTO event VALUES
    'First-round qualifier',
    'Passed the first round out of 462 teams (1,698 people). Owned the situation analysis, decision model, go-to-market plan and app screens.', 2),
   ('case-discovery-2026', '2026-04', 'Chulalongkorn Case Discovery 2026', 'Competition', 'University Track',
-   'Participant',
+   'First-round submission',
    'Business case on MK Restaurants. Wrote the first five pages: the crisis, market mapping, the Gen Z and millennial persona, and the executive summary.', 3);
 
 INSERT INTO event_link VALUES
@@ -218,6 +236,11 @@ INSERT INTO event_link VALUES
   ('u-hackathon-2026', 'Certificate', 'https://drive.google.com/file/d/1k3Nsl0-F5EVQcgHLyDh0C4O114mC9IVz/view', 2),
   ('unihack-2026', 'Certificate', 'https://contester.life/certificate/3410', 1),
   ('case-discovery-2026', 'Certificate', 'https://contester.life/certificate/3411', 1);
+
+INSERT INTO certification VALUES
+  ('fundamentals-of-vuejs', 'Fundamentals of VueJS', 'Board Infinity', '2026-02', '0WXHP17LJ61U', 'https://www.coursera.org/account/accomplishments/records/0WXHP17LJ61U', 1),
+  ('learn-tailwind-css', 'Learn Tailwind CSS', 'Scrimba', '2026-02', 'PDN61PY50X4R', 'https://www.coursera.org/account/accomplishments/records/PDN61PY50X4R', 2),
+  ('learn-bootstrap', 'Learn Bootstrap', 'Scrimba', '2026-02', '8CG9AZ6RV8PJ', 'https://www.coursera.org/account/accomplishments/records/8CG9AZ6RV8PJ', 3);
 
 INSERT INTO post VALUES
   ('second-brain-with-claude-code', '2026-11-27', 'How I run a second brain with Claude Code',
