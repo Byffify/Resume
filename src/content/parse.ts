@@ -1,4 +1,21 @@
-import type { Experience, ExternalLink, Portfolio, Profile, Project, ProjectLinkLabel, SkillGroup, TechName } from "./types.ts";
+import type {
+  CalendarDate,
+  PortfolioEvent,
+  EventKind,
+  EventLinkLabel,
+  Experience,
+  ExternalLink,
+  Note,
+  Portfolio,
+  Post,
+  Profile,
+  Project,
+  ProjectLinkLabel,
+  PublishStatus,
+  SkillGroup,
+  TechName,
+  YearMonth,
+} from "./types.ts";
 
 type Fields = Record<string, unknown>;
 
@@ -25,9 +42,28 @@ function techName(value: unknown, path: string): TechName {
   return text(value, path) as TechName;
 }
 
-function projectLinkLabel(value: unknown, path: string): ProjectLinkLabel {
-  if (value !== "Live" && value !== "Code") fail(path, '"Live" or "Code"');
-  return value;
+function oneOf<const T extends string>(options: readonly T[]) {
+  return (value: unknown, path: string): T => {
+    if (!options.includes(value as T)) fail(path, options.map((option) => `"${option}"`).join(" or "));
+    return value as T;
+  };
+}
+
+const projectLinkLabel = oneOf<ProjectLinkLabel>(["Live", "Code"]);
+const eventKind = oneOf<EventKind>(["Competition", "Seminar", "Workshop"]);
+const eventLinkLabel = oneOf<EventLinkLabel>(["Certificate", "Project", "Slides"]);
+const publishStatus = oneOf<PublishStatus>(["draft", "published"]);
+
+function yearMonth(value: unknown, path: string): YearMonth {
+  const date = text(value, path);
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(date)) fail(path, "a YYYY-MM date");
+  return date as YearMonth;
+}
+
+function calendarDate(value: unknown, path: string): CalendarDate {
+  const date = text(value, path);
+  if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(date)) fail(path, "a YYYY-MM-DD date");
+  return date as CalendarDate;
 }
 
 function externalLink(value: unknown, path: string): ExternalLink {
@@ -80,6 +116,46 @@ function experience(value: unknown, path: string): Experience {
   };
 }
 
+function event(value: unknown, path: string): PortfolioEvent {
+  const fields = record(value, path);
+  const field = (key: string) => text(fields[key], `${path}.${key}`);
+  return {
+    slug: field("slug"),
+    date: yearMonth(fields.date, `${path}.date`),
+    title: field("title"),
+    kind: eventKind(fields.kind, `${path}.kind`),
+    track: field("track"),
+    role: field("role"),
+    detail: field("detail"),
+    links: list(fields.links, `${path}.links`, (link, linkPath) => {
+      const linkFields = record(link, linkPath);
+      return { label: eventLinkLabel(linkFields.label, `${linkPath}.label`), href: text(linkFields.href, `${linkPath}.href`) };
+    }),
+  };
+}
+
+function post(value: unknown, path: string): Post {
+  const fields = record(value, path);
+  const field = (key: string) => text(fields[key], `${path}.${key}`);
+  const base = { slug: field("slug"), date: calendarDate(fields.date, `${path}.date`), title: field("title"), excerpt: field("excerpt") };
+  const status = publishStatus(fields.status, `${path}.status`);
+  if (status === "published") return { ...base, status, href: field("href") };
+  return { ...base, status, href: fields.href === null ? null : field("href") };
+}
+
+function note(value: unknown, path: string): Note {
+  const fields = record(value, path);
+  const field = (key: string) => text(fields[key], `${path}.${key}`);
+  return {
+    slug: field("slug"),
+    date: calendarDate(fields.date, `${path}.date`),
+    title: field("title"),
+    body: field("body"),
+    tags: list(fields.tags, `${path}.tags`, text),
+    status: publishStatus(fields.status, `${path}.status`),
+  };
+}
+
 function skillGroup(value: unknown, path: string): SkillGroup {
   const fields = record(value, path);
   return { name: text(fields.name, `${path}.name`), items: list(fields.items, `${path}.items`, techName) };
@@ -91,6 +167,9 @@ export function parsePortfolio(value: unknown): Portfolio {
     profile: profile(fields.profile, "profile"),
     projects: list(fields.projects, "projects", project),
     experience: list(fields.experience, "experience", experience),
+    events: list(fields.events, "events", event),
+    posts: list(fields.posts, "posts", post),
+    notes: list(fields.notes, "notes", note),
     skills: list(fields.skills, "skills", skillGroup),
     contacts: list(fields.contacts, "contacts", externalLink),
   };

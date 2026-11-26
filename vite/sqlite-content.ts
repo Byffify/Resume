@@ -5,44 +5,68 @@ import type { Plugin } from "vite";
 const MODULE_ID = "virtual:portfolio";
 const RESOLVED_ID = `\0${MODULE_ID}`;
 
-const QUERIES = {
-  profile: `
-    SELECT json_object(
-      'name', name, 'headline', headline, 'summary', summary, 'study', study,
-      'location', location, 'email', email, 'resumeHref', resume_href, 'updatedLabel', updated_label,
-      'links', json((
-        SELECT json_group_array(json_object('label', label, 'href', href) ORDER BY sort)
-        FROM link WHERE scope = 'profile'
-      ))
-    ) FROM profile`,
-  projects: `
-    SELECT json_group_array(json_object(
-      'slug', p.slug, 'title', p.title, 'kind', p.kind, 'role', p.role, 'summary', p.summary,
-      'stack', json((
-        SELECT json_group_array(tech_name ORDER BY sort) FROM project_tech WHERE project_slug = p.slug
-      )),
-      'links', json((
-        SELECT json_group_array(json_object('label', label, 'href', href) ORDER BY sort)
-        FROM project_link WHERE project_slug = p.slug
-      ))
-    ) ORDER BY p.sort) FROM project p`,
-  experience: `
-    SELECT json_group_array(json_object(
-      'title', title, 'org', org, 'period', period, 'periodShort', period_short, 'detail', detail
-    ) ORDER BY sort) FROM experience`,
-  skills: `
-    SELECT json_group_array(json_object(
-      'name', g.name,
-      'items', json((
-        SELECT json_group_array(tech_name ORDER BY sort) FROM skill WHERE group_name = g.name
-      ))
-    ) ORDER BY g.sort) FROM skill_group g`,
-  contacts: `
-    SELECT json_group_array(json_object('label', label, 'href', href) ORDER BY sort)
-    FROM link WHERE scope = 'contact'`,
-} as const;
+function queries(includeDrafts: boolean) {
+  const visible = includeDrafts ? "1 = 1" : "status = 'published'";
+  return {
+    profile: `
+      SELECT json_object(
+        'name', name, 'headline', headline, 'summary', summary, 'study', study,
+        'location', location, 'email', email, 'resumeHref', resume_href, 'updatedLabel', updated_label,
+        'links', json((
+          SELECT json_group_array(json_object('label', label, 'href', href) ORDER BY sort)
+          FROM link WHERE scope = 'profile'
+        ))
+      ) FROM profile`,
+    projects: `
+      SELECT json_group_array(json_object(
+        'slug', p.slug, 'title', p.title, 'kind', p.kind, 'role', p.role, 'summary', p.summary,
+        'stack', json((
+          SELECT json_group_array(tech_name ORDER BY sort) FROM project_tech WHERE project_slug = p.slug
+        )),
+        'links', json((
+          SELECT json_group_array(json_object('label', label, 'href', href) ORDER BY sort)
+          FROM project_link WHERE project_slug = p.slug
+        ))
+      ) ORDER BY p.sort) FROM project p`,
+    experience: `
+      SELECT json_group_array(json_object(
+        'title', title, 'org', org, 'period', period, 'periodShort', period_short, 'detail', detail
+      ) ORDER BY sort) FROM experience`,
+    skills: `
+      SELECT json_group_array(json_object(
+        'name', g.name,
+        'items', json((
+          SELECT json_group_array(tech_name ORDER BY sort) FROM skill WHERE group_name = g.name
+        ))
+      ) ORDER BY g.sort) FROM skill_group g`,
+    events: `
+      SELECT json_group_array(json_object(
+        'slug', e.slug, 'date', e.date, 'title', e.title, 'kind', e.kind, 'track', e.track, 'role', e.role, 'detail', e.detail,
+        'links', json((
+          SELECT json_group_array(json_object('label', label, 'href', href) ORDER BY sort)
+          FROM event_link WHERE event_slug = e.slug
+        ))
+      ) ORDER BY e.sort) FROM event e`,
+    posts: `
+      SELECT json_group_array(json_object(
+        'slug', slug, 'date', date, 'title', title, 'excerpt', excerpt, 'href', href, 'status', status
+      ) ORDER BY date DESC, slug) FROM post WHERE ${visible}`,
+    notes: `
+      SELECT json_group_array(json_object(
+        'slug', n.slug, 'date', n.date, 'title', n.title, 'body', n.body, 'status', n.status,
+        'tags', json((
+          SELECT json_group_array(tag ORDER BY sort) FROM note_tag WHERE note_slug = n.slug
+        ))
+      ) ORDER BY n.date DESC, n.slug) FROM note n WHERE ${visible}`,
+    contacts: `
+      SELECT json_group_array(json_object('label', label, 'href', href) ORDER BY sort)
+      FROM link WHERE scope = 'contact'`,
+  } as const;
+}
 
-function readPortfolio(sqlPath: string): Record<keyof typeof QUERIES, unknown> {
+type Queries = ReturnType<typeof queries>;
+
+function readPortfolio(sqlPath: string, includeDrafts: boolean): Record<keyof Queries, unknown> {
   const db = new DatabaseSync(":memory:");
   try {
     db.exec(readFileSync(sqlPath, "utf8"));
@@ -52,28 +76,27 @@ function readPortfolio(sqlPath: string): Record<keyof typeof QUERIES, unknown> {
       if (typeof value !== "string") throw new Error(`Query returned no JSON: ${sql}`);
       return JSON.parse(value);
     };
-    return {
-      profile: run(QUERIES.profile),
-      projects: run(QUERIES.projects),
-      experience: run(QUERIES.experience),
-      skills: run(QUERIES.skills),
-      contacts: run(QUERIES.contacts),
-    };
+    const sql = queries(includeDrafts);
+    return Object.fromEntries(Object.entries(sql).map(([key, query]) => [key, run(query)])) as Record<keyof Queries, unknown>;
   } finally {
     db.close();
   }
 }
 
 export function sqliteContent(sqlPath: string): Plugin {
+  let includeDrafts = false;
   return {
     name: "sqlite-content",
+    configResolved(config) {
+      includeDrafts = config.command === "serve";
+    },
     resolveId(id) {
       return id === MODULE_ID ? RESOLVED_ID : undefined;
     },
     load(id) {
       if (id !== RESOLVED_ID) return undefined;
       this.addWatchFile(sqlPath);
-      return `export default ${JSON.stringify(readPortfolio(sqlPath))};`;
+      return `export default ${JSON.stringify(readPortfolio(sqlPath, includeDrafts))};`;
     },
   };
 }

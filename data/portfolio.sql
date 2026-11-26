@@ -68,6 +68,49 @@ CREATE TABLE experience (
   sort INTEGER NOT NULL
 );
 
+CREATE TABLE event (
+  slug TEXT PRIMARY KEY,
+  date TEXT NOT NULL CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]'),
+  title TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('Competition', 'Seminar', 'Workshop')),
+  track TEXT NOT NULL,
+  role TEXT NOT NULL,
+  detail TEXT NOT NULL,
+  sort INTEGER NOT NULL
+);
+
+CREATE TABLE event_link (
+  event_slug TEXT NOT NULL REFERENCES event (slug),
+  label TEXT NOT NULL CHECK (label IN ('Certificate', 'Project', 'Slides')),
+  href TEXT NOT NULL,
+  sort INTEGER NOT NULL
+);
+
+CREATE TABLE note (
+  slug TEXT PRIMARY KEY,
+  date TEXT NOT NULL CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]'),
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('draft', 'published'))
+);
+
+CREATE TABLE note_tag (
+  note_slug TEXT NOT NULL REFERENCES note (slug),
+  tag TEXT NOT NULL,
+  sort INTEGER NOT NULL,
+  PRIMARY KEY (note_slug, tag)
+);
+
+CREATE TABLE post (
+  slug TEXT PRIMARY KEY,
+  date TEXT NOT NULL CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]'),
+  title TEXT NOT NULL,
+  excerpt TEXT NOT NULL,
+  href TEXT,
+  status TEXT NOT NULL CHECK (status IN ('draft', 'published')),
+  CHECK (status = 'draft' OR href IS NOT NULL)
+);
+
 INSERT INTO profile VALUES (
   'Borworn Kultumyotin',
   'Fullstack developer, third-year IT student at KMUTT',
@@ -157,6 +200,40 @@ INSERT INTO skill VALUES
 
 INSERT INTO experience (title, org, period, period_short, detail, sort) VALUES
   ('Teaching assistant, SIT Starter Pack', 'KMUTT', 'July 2025 and July 2026', 'Jul 2025, Jul 2026',
-   'Two cohorts, 30+ first-year students in groups of 5 to 6. Taught Python, Git and GitHub, and Design Thinking.', 1),
-  ('UniHack 2026, AI and Safety track', 'Hackathon', 'August 2026', 'Aug 2026',
-   'Passed the first round out of 462 teams (1,698 people). Owned the problem framing, UI and go-to-market.', 2);
+   'Two cohorts, 30+ first-year students in groups of 5 to 6. Taught Python, Git and GitHub, and Design Thinking.', 1);
+
+INSERT INTO event VALUES
+  ('u-hackathon-2026', '2026-10', 'U-Hackathon 2026', 'Competition', 'Web3',
+   'Team of four; built KEEPHUB (UX/UI spec, API contract, React frontend)',
+   'KEEPHUB is a marketplace for selling source code on Avalanche.', 1),
+  ('unihack-2026', '2026-08', 'UniHack 2026', 'Competition', 'AI and Safety Challenge',
+   'First-round qualifier',
+   'Passed the first round out of 462 teams (1,698 people). Owned the situation analysis, decision model, go-to-market plan and app screens.', 2),
+  ('case-discovery-2026', '2026-04', 'Chulalongkorn Case Discovery 2026', 'Competition', 'University Track',
+   'Participant',
+   'Business case on MK Restaurants. Wrote the first five pages: the crisis, market mapping, the Gen Z and millennial persona, and the executive summary.', 3);
+
+INSERT INTO event_link VALUES
+  ('u-hackathon-2026', 'Project', '#keephub', 1),
+  ('u-hackathon-2026', 'Certificate', 'https://drive.google.com/file/d/1k3Nsl0-F5EVQcgHLyDh0C4O114mC9IVz/view', 2),
+  ('unihack-2026', 'Certificate', 'https://contester.life/certificate/3410', 1),
+  ('case-discovery-2026', 'Certificate', 'https://contester.life/certificate/3411', 1);
+
+INSERT INTO post VALUES
+  ('second-brain-with-claude-code', '2026-11-27', 'How I run a second brain with Claude Code',
+   'I built an LLM Wiki in Obsidian, following Andrej Karpathy''s idea: raw sources go into raw/, and the AI keeps wiki/ summarised and linked. Since November 2026 it holds 24 sources and 5 working playbooks.',
+   NULL, 'draft');
+
+INSERT INTO note VALUES
+  ('design-in-rounds', '2026-11-27', 'Design in rounds, not in one shot',
+   'I designed this portfolio in three critique rounds in FigCraft. The score went 6, 7, 7, then 8, and the best change was fixing the hierarchy, not adding effects.',
+   'draft'),
+  ('verify-in-the-browser', '2026-11-27', 'Verify in the browser, not in the build log',
+   'A passing build proved nothing about the copy-to-clipboard button. A real click did.',
+   'draft');
+
+INSERT INTO note_tag VALUES
+  ('design-in-rounds', 'design', 1),
+  ('design-in-rounds', 'process', 2),
+  ('verify-in-the-browser', 'testing', 1),
+  ('verify-in-the-browser', 'frontend', 2);

@@ -6,7 +6,7 @@ import { StackLine } from "./stack-line.tsx";
 
 function ProjectRow({ project, dimmed }: { project: Project; dimmed: boolean }) {
   return (
-    <article className={`group transition-opacity duration-200 ${dimmed ? "opacity-35" : "opacity-100"}`}>
+    <article id={project.slug} className={`group scroll-mt-[calc(var(--nav-h)+24px)] transition-opacity duration-200 ${dimmed ? "opacity-35" : "opacity-100"}`}>
       <CvRow gutter={project.kind} gutterOnMobile={false} gutterOffset="title">
         <div className="flex flex-col gap-1.5">
           <h3 className="text-lg leading-[1.35] font-semibold">

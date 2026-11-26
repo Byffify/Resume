@@ -42,12 +42,52 @@ export interface SkillGroup {
   items: TechName[];
 }
 
+export type YearMonth = string & { readonly __brand: "YearMonth" };
+export type CalendarDate = string & { readonly __brand: "CalendarDate" };
+
+export type EventKind = "Competition" | "Seminar" | "Workshop";
+export type EventLinkLabel = "Certificate" | "Project" | "Slides";
+
+export interface PortfolioEvent {
+  slug: string;
+  date: YearMonth;
+  title: string;
+  kind: EventKind;
+  track: string;
+  role: string;
+  detail: string;
+  links: { label: EventLinkLabel; href: string }[];
+}
+
+export type PublishStatus = "draft" | "published";
+
+interface PostFields {
+  slug: string;
+  date: CalendarDate;
+  title: string;
+  excerpt: string;
+}
+
+export type Post = PostFields & ({ status: "published"; href: string } | { status: "draft"; href: string | null });
+
+export interface Note {
+  slug: string;
+  date: CalendarDate;
+  title: string;
+  body: string;
+  tags: string[];
+  status: PublishStatus;
+}
+
 export interface Portfolio {
   profile: Profile;
   projects: Project[];
   experience: Experience[];
+  events: PortfolioEvent[];
+  posts: Post[];
+  notes: Note[];
   skills: SkillGroup[];
   contacts: ExternalLink[];
 }
 
-export type SectionId = "projects" | "experience" | "skills" | "contact";
+export type SectionId = "projects" | "experience" | "events" | "posts" | "notes" | "skills" | "contact";

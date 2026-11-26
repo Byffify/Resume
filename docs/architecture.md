@@ -60,3 +60,30 @@ src/motion/         BlurText, reveal helpers
 src/sections/hero | projects | experience | skills | contact
 ```
 Design tokens are in `design/ui-loop/summary.md`. The visual reference is `design/ui-loop/final/*.png`.
+
+## Addendum, 27 Nov 2026: theme, events, notes, posts
+
+### Theme (light/dark)
+- Shape follows shadcn's Vite dark mode doc (https://ui.shadcn.com/docs/dark-mode/vite): `type Theme = "light" | "dark" | "system"`, a ThemeProvider with `storageKey = "vite-ui-theme"` and `defaultTheme = "system"`, plus `useTheme()`. Lives in `src/theme/`.
+- The button is one click that switches the resolved theme light ↔ dark (no dropdown). Icons: lucide-react `Sun` and `Moon` with shadcn's rotate/scale swap (`scale-100 rotate-0 dark:scale-0 dark:-rotate-90` / `absolute scale-0 rotate-90 dark:scale-100 dark:rotate-0`). The aria-label names the theme it will switch to.
+- No flash: a small inline script in `index.html` sets the `dark` class on `<html>` before first paint, from localStorage or prefers-color-scheme. While the theme is "system", it follows system changes live.
+- Tokens are CSS variables under `:root` and `.dark`. Dark: bg #0A0A0A, ink #EDEDED, ink-2 #C9C9C9, muted #A3A3A3, line #262626. The highlight pill and solid buttons invert. Every text pair must stay ≥ 4.5:1.
+
+### Content: 3 new tables
+```
+event(slug PK, date TEXT 'YYYY-MM', title, kind, track, role, detail, sort)   -- kind: 'Competition' | 'Seminar' | 'Workshop'
+event_link(event_slug, label, href, sort)                                     -- label: 'Certificate' | 'Project' | 'Slides'
+note(slug PK, date TEXT 'YYYY-MM-DD', title, body, status)                    -- status: 'draft' | 'published'
+note_tag(note_slug, tag, sort)
+post(slug PK, date TEXT 'YYYY-MM-DD', title, excerpt, href, status)           -- href is NULL only while status = 'draft'
+```
+- The plugin knows the Vite command. In `build`, it selects only `status = 'published'`, so drafts never reach production. In `dev`, drafts show with a "Draft" label so the owner can see the components.
+- `parse.ts` rejects a published post without `href`, and any kind or label outside its union.
+- A section with no rows is hidden, along with its nav link. `SECTIONS` gets a `hasContent(portfolio)` per entry.
+
+### Content rules
+- Events are real. UniHack moves out of Experience into Events. Seminars: none yet, so there are no seminar rows.
+- Notes and posts have no real published content yet. Seed rows are `draft`, written only from facts in the owner's vault, and the owner reviews them before publishing.
+
+### Section order
+Projects, Experience, Events, Posts, Notes, Skills, Contact. On mobile the nav row scrolls sideways, the page itself never does.
