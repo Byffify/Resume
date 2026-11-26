@@ -1,5 +1,7 @@
 @import "tailwindcss" source("../src");
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-bg: #ffffff;
   --color-ink: #111111;
@@ -8,6 +10,9 @@
   --color-line: #e5e5e5;
   --color-rest-underline: #b3b3b3;
   --color-highlight: #ececec;
+  --color-hover: #f3f3f3;
+  --color-hover-line: #cfcfcf;
+  --color-solid-hover: #000000;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4", Georgia, serif;
@@ -21,6 +26,7 @@
 
 :root {
   --nav-h: 52px;
+  color-scheme: light;
 }
 
 @media (min-width: 48rem) {
@@ -30,6 +36,20 @@
 }
 
 @layer base {
+  .dark {
+    color-scheme: dark;
+    --color-bg: #0a0a0a;
+    --color-ink: #ededed;
+    --color-ink-2: #c9c9c9;
+    --color-muted: #a3a3a3;
+    --color-line: #262626;
+    --color-rest-underline: #5c5c5c;
+    --color-highlight: #2e2e2e;
+    --color-hover: #1a1a1a;
+    --color-hover-line: #3d3d3d;
+    --color-solid-hover: #ffffff;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -139,7 +159,7 @@
   }
 
   .btn-solid:hover {
-    background: #000000;
+    background: var(--color-solid-hover);
   }
 
   .btn-outline {
@@ -149,8 +169,8 @@
   }
 
   .btn-outline:hover {
-    background: #f3f3f3;
-    border-color: #cfcfcf;
+    background: var(--color-hover);
+    border-color: var(--color-hover-line);
   }
 
   .hit {

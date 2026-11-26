@@ -27,7 +27,7 @@ export function FocusStatus({ projects }: { projects: Project[] }) {
               <button
                 type="button"
                 onClick={clear}
-                className="min-h-11 cursor-pointer rounded-full px-4 font-medium transition-colors duration-150 hover:bg-white/15 focus-visible:outline-white"
+                className="min-h-11 cursor-pointer rounded-full px-4 font-medium transition-colors duration-150 hover:bg-bg/15 focus-visible:outline-bg"
               >
                 Clear
               </button>

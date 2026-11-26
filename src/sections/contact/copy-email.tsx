@@ -46,7 +46,7 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-muted transition-[color,background-color,transform] duration-150 hover:bg-[#f3f3f3] hover:text-ink active:scale-[0.98]"
+        className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-muted transition-[color,background-color,transform] duration-150 hover:bg-hover hover:text-ink active:scale-[0.98]"
       >
         <span className="relative inline-flex size-4 items-center justify-center">
           <AnimatePresence initial={false} mode="popLayout">

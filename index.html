@@ -6,6 +6,17 @@
     <title>Borworn Kultumyotin · Fullstack developer</title>
     <meta name="description" content="Borworn Kultumyotin, fullstack developer and third-year IT student at KMUTT. Projects, experience, skills and contact." />
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var stored = localStorage.getItem("vite-ui-theme");
+          theme = stored === "light" || stored === "dark" ? stored : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        } catch (error) {}
+        document.documentElement.classList.add(theme);
+        if (theme === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0a0a0a");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
