@@ -57,6 +57,9 @@ export interface PortfolioEvent {
   role: string;
   detail: string;
   links: { label: EventLinkLabel; href: string }[];
+  photos: { src: string; alt: string }[];
+  takeaways: string[];
+  credit: { name: string; href: string } | null;
 }
 
 export interface Certification {
