@@ -146,6 +146,7 @@ INSERT INTO tech (name) VALUES
   ('Node.js'), ('Express'), ('Spring Boot'), ('Prisma'), ('MySQL'),
   ('Git'), ('Docker'), ('Postman'), ('Vercel'), ('Claude Code'),
   ('Web3'), ('Avalanche'), ('API design'), ('Obsidian'), ('Markdown'),
+  ('Codex'), ('Make'), ('Google Sheets'), ('Gmail'),
   ('Bootstrap'), ('Business analysis'), ('Business Model Canvas'), ('Lean Startup'), ('Project planning');
 
 INSERT INTO project VALUES
@@ -156,7 +157,9 @@ INSERT INTO project VALUES
   ('keephub', 'KEEPHUB', 'U-Hackathon 2026', 'Frontend and product spec',
    'Marketplace for selling source code on Avalanche. Wrote the UX/UI spec and API contract for a team of four, and built the React frontend.', 3),
   ('second-brain', 'Second Brain', 'Personal', 'Solo',
-   'Knowledge base run by Claude Code over Obsidian notes: 24 sources and 5 working playbooks since November 2026.', 4);
+   'Knowledge base run by Claude Code over Obsidian notes: 24 sources and 5 working playbooks since November 2026.', 4),
+  ('two-cars-waitlist', '2Cars waitlist automation', 'Startup idea', 'Automation',
+   'Before pivoting to Khonnai, I automated the waitlist of an earlier idea. A Make scenario takes each landing-page sign-up from a webhook, logs it in Google Sheets and sends a welcome email from Gmail.', 5);
 
 INSERT INTO project_link VALUES
   ('khonnai', 'Live', 'https://khonnaiofficial.vercel.app', 1),
@@ -178,9 +181,14 @@ INSERT INTO project_tech VALUES
   ('keephub', 'Web3', 2),
   ('keephub', 'Avalanche', 3),
   ('keephub', 'API design', 4),
+  ('keephub', 'Codex', 5),
   ('second-brain', 'Claude Code', 1),
   ('second-brain', 'Obsidian', 2),
-  ('second-brain', 'Markdown', 3);
+  ('second-brain', 'Markdown', 3),
+  ('two-cars-waitlist', 'Make', 1),
+  ('two-cars-waitlist', 'Google Sheets', 2),
+  ('two-cars-waitlist', 'Gmail', 3),
+  ('two-cars-waitlist', 'Codex', 4);
 
 INSERT INTO skill_group VALUES
   ('Languages', 1),
@@ -211,6 +219,8 @@ INSERT INTO skill VALUES
   ('Tools', 'Postman', 3),
   ('Tools', 'Vercel', 4),
   ('Tools', 'Claude Code', 5),
+  ('Tools', 'Codex', 6),
+  ('Tools', 'Make', 7),
   ('Product and business', 'Business analysis', 1),
   ('Product and business', 'Business Model Canvas', 2),
   ('Product and business', 'Lean Startup', 3),
