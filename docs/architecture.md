@@ -87,3 +87,12 @@ post(slug PK, date TEXT 'YYYY-MM-DD', title, excerpt, href, status)           --
 
 ### Section order
 Projects, Experience, Events, Posts, Notes, Skills, Contact. On mobile the nav row scrolls sideways, the page itself never does.
+
+## Addendum, 28 Nov 2026: event photos, takeaways, credit
+```
+event_photo(event_slug, src, alt, sort)        -- src is a file under public/events/<slug>/
+event_takeaway(event_slug, text, sort)
+event_credit(event_slug PK, name, href)        -- who took the photos or wrote the summary
+```
+- An event row shows its takeaways in a closed `<details>` ("Key takeaways (n)"), then a 3-up photo grid. A photo opens in a native `<dialog>` lightbox: arrow keys move, Esc or the backdrop closes, focus returns to the thumbnail.
+- When photos or takeaways come from someone else, `event_credit` names them and links the original post under the photos.

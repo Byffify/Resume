@@ -1,5 +1,7 @@
 import type { PortfolioEvent } from "../../content/index.ts";
 import { CvRow, formatMonth, SectionFrame, TextLink } from "../../shell/index.ts";
+import { EventPhotos } from "./event-photos.tsx";
+import { EventTakeaways } from "./event-takeaways.tsx";
 
 function EventRow({ event }: { event: PortfolioEvent }) {
   const month = formatMonth(event.date);
@@ -14,6 +16,23 @@ function EventRow({ event }: { event: PortfolioEvent }) {
           </p>
           <p className="text-sm leading-normal text-ink-2">{event.role}</p>
           <p className="text-base leading-normal">{event.detail}</p>
+          {event.takeaways.length > 0 && <EventTakeaways takeaways={event.takeaways} />}
+          {event.photos.length > 0 && (
+            <div className="mt-2">
+              <EventPhotos title={event.title} photos={event.photos} />
+            </div>
+          )}
+          {event.credit && (
+            <p className="text-sm text-muted">
+              Photos and takeaways from{" "}
+              <TextLink href={event.credit.href}>
+                {event.credit.name}{" "}
+                <span className="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </TextLink>
+            </p>
+          )}
           {event.links.length > 0 && (
             <ul className="flex gap-5 text-sm">
               {event.links.map((link) => {

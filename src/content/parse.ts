@@ -132,7 +132,19 @@ function event(value: unknown, path: string): PortfolioEvent {
       const linkFields = record(link, linkPath);
       return { label: eventLinkLabel(linkFields.label, `${linkPath}.label`), href: text(linkFields.href, `${linkPath}.href`) };
     }),
+    photos: list(fields.photos, `${path}.photos`, (photo, photoPath) => {
+      const photoFields = record(photo, photoPath);
+      return { src: text(photoFields.src, `${photoPath}.src`), alt: text(photoFields.alt, `${photoPath}.alt`) };
+    }),
+    takeaways: list(fields.takeaways, `${path}.takeaways`, text),
+    credit: credit(fields.credit, `${path}.credit`),
   };
+}
+
+function credit(value: unknown, path: string): PortfolioEvent["credit"] {
+  if (value === null) return null;
+  const fields = record(value, path);
+  return { name: text(fields.name, `${path}.name`), href: text(fields.href, `${path}.href`) };
 }
 
 function certification(value: unknown, path: string): Certification {

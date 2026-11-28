@@ -45,6 +45,16 @@ function queries(includeDrafts: boolean) {
         'links', json((
           SELECT json_group_array(json_object('label', label, 'href', href) ORDER BY sort)
           FROM event_link WHERE event_slug = e.slug
+        )),
+        'photos', json((
+          SELECT json_group_array(json_object('src', src, 'alt', alt) ORDER BY sort)
+          FROM event_photo WHERE event_slug = e.slug
+        )),
+        'takeaways', json((
+          SELECT json_group_array(text ORDER BY sort) FROM event_takeaway WHERE event_slug = e.slug
+        )),
+        'credit', json((
+          SELECT json_object('name', name, 'href', href) FROM event_credit WHERE event_slug = e.slug
         ))
       ) ORDER BY e.sort) FROM event e`,
     certifications: `

@@ -86,6 +86,25 @@ CREATE TABLE event_link (
   sort INTEGER NOT NULL
 );
 
+CREATE TABLE event_photo (
+  event_slug TEXT NOT NULL REFERENCES event (slug),
+  src TEXT NOT NULL CHECK (src GLOB '/events/*'),
+  alt TEXT NOT NULL,
+  sort INTEGER NOT NULL
+);
+
+CREATE TABLE event_takeaway (
+  event_slug TEXT NOT NULL REFERENCES event (slug),
+  text TEXT NOT NULL,
+  sort INTEGER NOT NULL
+);
+
+CREATE TABLE event_credit (
+  event_slug TEXT PRIMARY KEY REFERENCES event (slug),
+  name TEXT NOT NULL,
+  href TEXT NOT NULL
+);
+
 CREATE TABLE certification (
   slug TEXT PRIMARY KEY,
   title TEXT NOT NULL,
@@ -231,21 +250,41 @@ INSERT INTO experience (title, org, period, period_short, detail, sort) VALUES
    'SIT Starter Pack batches 31 and 32. Taught Python basics and Git and GitHub workflows such as branching and collaborative coding, ran Design Thinking sessions, mentored 30+ first-year students one-on-one, and co-designed lesson plans with the TA team.', 1);
 
 INSERT INTO event VALUES
+  ('kbtg-meetup-2026', '2026-11', 'KBTG Meetup: Building What Matters', 'Seminar', 'Product in the AI era',
+   'Attendee',
+   'Panel with KBTG, Fastwork and Paypers AI on building features that serve both users and the business when AI makes building fast.', 1),
   ('u-hackathon-2026', '2026-10', 'U-Hackathon 2026', 'Competition', 'Web3',
    'Team of four; built KEEPHUB (UX/UI spec, API contract, React frontend)',
-   'KEEPHUB is a marketplace for selling source code on Avalanche.', 1),
+   'KEEPHUB is a marketplace for selling source code on Avalanche.', 2),
   ('unihack-2026', '2026-08', 'UniHack 2026', 'Competition', 'AI and Safety Challenge',
    'First-round qualifier',
-   'Passed the first round out of 462 teams (1,698 people). Owned the situation analysis, decision model, go-to-market plan and app screens.', 2),
+   'Passed the first round out of 462 teams (1,698 people). Owned the situation analysis, decision model, go-to-market plan and app screens.', 3),
   ('case-discovery-2026', '2026-04', 'Chulalongkorn Case Discovery 2026', 'Competition', 'University Track',
    'First-round submission',
-   'Business case on MK Restaurants. Wrote the first five pages: the crisis, market mapping, the Gen Z and millennial persona, and the executive summary.', 3);
+   'Business case on MK Restaurants. Wrote the first five pages: the crisis, market mapping, the Gen Z and millennial persona, and the executive summary.', 4);
 
 INSERT INTO event_link VALUES
   ('u-hackathon-2026', 'Project', '#keephub', 1),
   ('u-hackathon-2026', 'Certificate', 'https://drive.google.com/file/d/1k3Nsl0-F5EVQcgHLyDh0C4O114mC9IVz/view', 2),
   ('unihack-2026', 'Certificate', 'https://contester.life/certificate/3410', 1),
   ('case-discovery-2026', 'Certificate', 'https://contester.life/certificate/3411', 1);
+
+INSERT INTO event_photo VALUES
+  ('kbtg-meetup-2026', '/events/kbtg-meetup-2026/2.webp', 'Four panelists on stools in front of a screen titled What Matters, with speaker cards for KBTG, Fastwork and Paypers', 1),
+  ('kbtg-meetup-2026', '/events/kbtg-meetup-2026/1.webp', 'Attendees talking in small groups on tiered wooden seating', 2),
+  ('kbtg-meetup-2026', '/events/kbtg-meetup-2026/3.webp', 'Group photo of speakers and attendees giving a thumbs up on the tiered seating', 3);
+
+INSERT INTO event_takeaway VALUES
+  ('kbtg-meetup-2026', 'Data drives small improvements; a leap needs a belief backed by reasons: why build it, for whom, and why they would pick you.', 1),
+  ('kbtg-meetup-2026', 'AI is a fast car. Without a clear goal it only hits the wall sooner.', 2),
+  ('kbtg-meetup-2026', 'Define the ideal customer profile tightly, and solve the pain they can no longer stand. Willingness to pay, not free sign-ups, proves product-market fit.', 3),
+  ('kbtg-meetup-2026', 'Settle feature debates with the North Star metric, ship, and cut what nobody uses. Users touch about 20% of features.', 4),
+  ('kbtg-meetup-2026', 'Teams turn super T-shaped: at Paypers, ten people serve thousands of businesses because designers and QA also ship code.', 5),
+  ('kbtg-meetup-2026', 'The hard part is no longer tools but the cognitive load of reviewing everything AI produces.', 6),
+  ('kbtg-meetup-2026', 'Obviously-AI work gets rejected on instinct. Taste, care for detail, and your own strengths still set a product apart.', 7);
+
+INSERT INTO event_credit VALUES
+  ('kbtg-meetup-2026', 'KBTG', 'https://www.facebook.com/share/p/1LkfNqUad8/');
 
 INSERT INTO certification VALUES
   ('fundamentals-of-vuejs', 'Fundamentals of VueJS', 'Board Infinity', '2026-02', '0WXHP17LJ61U', 'https://www.coursera.org/account/accomplishments/records/0WXHP17LJ61U', 1),
