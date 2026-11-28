@@ -17,6 +17,13 @@ export interface Profile {
   links: ExternalLink[];
 }
 
+export interface Stat {
+  value: string;
+  label: string;
+}
+
+export type Highlight = ({ kind: "stat" } & Stat) | { kind: "flow"; steps: string[] };
+
 export type ProjectLinkLabel = "Live" | "Code";
 
 export interface Project {
@@ -27,6 +34,7 @@ export interface Project {
   summary: string;
   stack: TechName[];
   links: { label: ProjectLinkLabel; href: string }[];
+  highlight: Highlight | null;
 }
 
 export interface Experience {
@@ -35,6 +43,7 @@ export interface Experience {
   period: string;
   periodShort: string;
   detail: string;
+  stat: Stat | null;
 }
 
 export interface SkillGroup {
@@ -78,6 +87,7 @@ interface PostFields {
   date: CalendarDate;
   title: string;
   excerpt: string;
+  body: string | null;
 }
 
 export type Post = PostFields & ({ status: "published"; href: string } | { status: "draft"; href: string | null });
