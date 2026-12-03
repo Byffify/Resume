@@ -6,6 +6,7 @@ export type {
   Certification,
   PortfolioEvent,
   Experience,
+  Highlight,
   ExternalLink,
   Note,
   Portfolio,
@@ -15,6 +16,7 @@ export type {
   PublishStatus,
   SectionId,
   SkillGroup,
+  Stat,
   TechName,
   YearMonth,
 } from "./types.ts";

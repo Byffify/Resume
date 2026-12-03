@@ -65,6 +65,21 @@ CREATE TABLE experience (
   period TEXT NOT NULL,
   period_short TEXT NOT NULL,
   detail TEXT NOT NULL,
+  stat_value TEXT,
+  stat_label TEXT,
+  sort INTEGER NOT NULL,
+  CHECK ((stat_value IS NULL) = (stat_label IS NULL))
+);
+
+CREATE TABLE project_stat (
+  project_slug TEXT PRIMARY KEY REFERENCES project (slug),
+  value TEXT NOT NULL,
+  label TEXT NOT NULL
+);
+
+CREATE TABLE project_flow_step (
+  project_slug TEXT NOT NULL REFERENCES project (slug),
+  step TEXT NOT NULL,
   sort INTEGER NOT NULL
 );
 
@@ -137,6 +152,7 @@ CREATE TABLE post (
   excerpt TEXT NOT NULL,
   href TEXT,
   status TEXT NOT NULL CHECK (status IN ('draft', 'published')),
+  body TEXT,
   CHECK (status = 'draft' OR href IS NOT NULL)
 );
 
@@ -147,7 +163,7 @@ INSERT INTO profile VALUES (
   'B.Sc. Information Technology, Full-Stack track, Aug 2024 to May 2028 · GPA 3.45',
   'Bangkok',
   'borworn.kultumyotin@gmail.com',
-  '/resume.pdf',
+  'https://drive.google.com/file/d/19foiZur_l5mYCJDcmMSAyQjj-TNImIYw/view',
   'Last updated November 2026'
 );
 
@@ -179,6 +195,15 @@ INSERT INTO project VALUES
    'Knowledge base run by Claude Code over Obsidian notes: 24 sources and 5 working playbooks since November 2026.', 4),
   ('two-cars-waitlist', '2Cars waitlist automation', 'Startup idea', 'Automation',
    'Before pivoting to Khonnai, I automated the waitlist of an earlier idea. A Make scenario takes each landing-page sign-up from a webhook, logs it in Google Sheets and sends a welcome email from Gmail.', 5);
+
+INSERT INTO project_stat VALUES
+  ('khonnai', '7/7', 'issues from the pilot usability test fixed'),
+  ('course-registration', '9', 'study plans served by the API'),
+  ('second-brain', '24', 'sources and 5 working playbooks');
+
+INSERT INTO project_flow_step VALUES
+  ('keephub', 'UX/UI spec', 1), ('keephub', 'API contract', 2), ('keephub', 'React frontend', 3),
+  ('two-cars-waitlist', 'Webhook', 1), ('two-cars-waitlist', 'Google Sheets', 2), ('two-cars-waitlist', 'Gmail', 3);
 
 INSERT INTO project_link VALUES
   ('khonnai', 'Live', 'https://khonnaiofficial.vercel.app', 1),
@@ -245,9 +270,10 @@ INSERT INTO skill VALUES
   ('Product and business', 'Lean Startup', 3),
   ('Product and business', 'Project planning', 4);
 
-INSERT INTO experience (title, org, period, period_short, detail, sort) VALUES
+INSERT INTO experience (title, org, period, period_short, detail, stat_value, stat_label, sort) VALUES
   ('Teaching assistant, SIT Starter Pack', 'KMUTT', 'July 2025 and July 2026', 'Jul 2025, Jul 2026',
-   'SIT Starter Pack batches 31 and 32. Taught Python basics and Git and GitHub workflows such as branching and collaborative coding, ran Design Thinking sessions, mentored 30+ first-year students one-on-one, and co-designed lesson plans with the TA team.', 1);
+   'SIT Starter Pack batches 31 and 32. Taught Python basics and Git and GitHub workflows such as branching and collaborative coding, ran Design Thinking sessions, mentored 30+ first-year students one-on-one, and co-designed lesson plans with the TA team.',
+   '30+', 'first-year students mentored one-on-one', 1);
 
 INSERT INTO event VALUES
   ('kbtg-meetup-2026', '2026-11', 'KBTG Meetup: Building What Matters', 'Seminar', 'Product in the AI era',
@@ -294,15 +320,18 @@ INSERT INTO certification VALUES
 INSERT INTO post VALUES
   ('second-brain-with-claude-code', '2026-11-27', 'How I run a second brain with Claude Code',
    'I built an LLM Wiki in Obsidian, following Andrej Karpathy''s idea: raw sources go into raw/, and the AI keeps wiki/ summarised and linked. Since November 2026 it holds 24 sources and 5 working playbooks.',
-   NULL, 'draft');
+   NULL, 'draft',
+   'I wrote a workflow where Claude Code records what I learn into Obsidian. Each note is a node linked to related ones, so when I start something new I can pull back what I had forgotten, or still remember, to help me decide.
+
+On top of that I wrote my own playbooks: one for coding, one for my resume, and one for how I work. Claude Code follows them as my AI assistant.');
 
 INSERT INTO note VALUES
   ('design-in-rounds', '2026-11-27', 'Design in rounds, not in one shot',
    'I designed this portfolio in three critique rounds in FigCraft. The score went 6, 7, 7, then 8, and the best change was fixing the hierarchy, not adding effects.',
-   'draft'),
+   'published'),
   ('verify-in-the-browser', '2026-11-27', 'Verify in the browser, not in the build log',
    'A passing build proved nothing about the copy-to-clipboard button. A real click did.',
-   'draft');
+   'published');
 
 INSERT INTO note_tag VALUES
   ('design-in-rounds', 'design', 1),

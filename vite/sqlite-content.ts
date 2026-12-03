@@ -26,11 +26,14 @@ function queries(includeDrafts: boolean) {
         'links', json((
           SELECT json_group_array(json_object('label', label, 'href', href) ORDER BY sort)
           FROM project_link WHERE project_slug = p.slug
-        ))
+        )),
+        'stat', json((SELECT json_object('value', value, 'label', label) FROM project_stat WHERE project_slug = p.slug)),
+        'flow', json((SELECT json_group_array(step ORDER BY sort) FROM project_flow_step WHERE project_slug = p.slug))
       ) ORDER BY p.sort) FROM project p`,
     experience: `
       SELECT json_group_array(json_object(
-        'title', title, 'org', org, 'period', period, 'periodShort', period_short, 'detail', detail
+        'title', title, 'org', org, 'period', period, 'periodShort', period_short, 'detail', detail,
+        'stat', CASE WHEN stat_value IS NULL THEN NULL ELSE json_object('value', stat_value, 'label', stat_label) END
       ) ORDER BY sort) FROM experience`,
     skills: `
       SELECT json_group_array(json_object(
@@ -63,7 +66,7 @@ function queries(includeDrafts: boolean) {
       ) ORDER BY sort) FROM certification`,
     posts: `
       SELECT json_group_array(json_object(
-        'slug', slug, 'date', date, 'title', title, 'excerpt', excerpt, 'href', href, 'status', status
+        'slug', slug, 'date', date, 'title', title, 'excerpt', excerpt, 'href', href, 'status', status, 'body', body
       ) ORDER BY date DESC, slug) FROM post WHERE ${visible}`,
     notes: `
       SELECT json_group_array(json_object(

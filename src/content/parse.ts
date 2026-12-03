@@ -5,6 +5,7 @@ import type {
   EventKind,
   EventLinkLabel,
   Experience,
+  Highlight,
   ExternalLink,
   Note,
   Portfolio,
@@ -14,6 +15,7 @@ import type {
   ProjectLinkLabel,
   PublishStatus,
   SkillGroup,
+  Stat,
   TechName,
   YearMonth,
 } from "./types.ts";
@@ -102,7 +104,22 @@ function project(value: unknown, path: string): Project {
       const linkFields = record(link, linkPath);
       return { label: projectLinkLabel(linkFields.label, `${linkPath}.label`), href: text(linkFields.href, `${linkPath}.href`) };
     }),
+    highlight: highlight(fields, path),
   };
+}
+
+function stat(value: unknown, path: string): Stat | null {
+  if (value === null) return null;
+  const fields = record(value, path);
+  return { value: text(fields.value, `${path}.value`), label: text(fields.label, `${path}.label`) };
+}
+
+function highlight(fields: Fields, path: string): Highlight | null {
+  const projectStat = stat(fields.stat, `${path}.stat`);
+  const steps = list(fields.flow, `${path}.flow`, text);
+  if (projectStat && steps.length > 0) fail(path, "a stat or a flow, not both");
+  if (projectStat) return { kind: "stat", ...projectStat };
+  return steps.length > 0 ? { kind: "flow", steps } : null;
 }
 
 function experience(value: unknown, path: string): Experience {
@@ -114,6 +131,7 @@ function experience(value: unknown, path: string): Experience {
     period: field("period"),
     periodShort: field("periodShort"),
     detail: field("detail"),
+    stat: stat(fields.stat, `${path}.stat`),
   };
 }
 
@@ -163,7 +181,7 @@ function certification(value: unknown, path: string): Certification {
 function post(value: unknown, path: string): Post {
   const fields = record(value, path);
   const field = (key: string) => text(fields[key], `${path}.${key}`);
-  const base = { slug: field("slug"), date: calendarDate(fields.date, `${path}.date`), title: field("title"), excerpt: field("excerpt") };
+  const base = { slug: field("slug"), date: calendarDate(fields.date, `${path}.date`), title: field("title"), excerpt: field("excerpt"), body: fields.body === null ? null : field("body") };
   const status = publishStatus(fields.status, `${path}.status`);
   if (status === "published") return { ...base, status, href: field("href") };
   return { ...base, status, href: fields.href === null ? null : field("href") };
