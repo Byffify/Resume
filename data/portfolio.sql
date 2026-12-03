@@ -178,7 +178,7 @@ INSERT INTO link (scope, label, href, sort) VALUES
 INSERT INTO tech (name) VALUES
   ('TypeScript'), ('JavaScript'), ('Python'), ('Java'), ('SQL'), ('HTML/CSS'),
   ('React'), ('Vue.js'), ('Tailwind CSS'), ('Figma'),
-  ('Node.js'), ('Express'), ('Spring Boot'), ('Prisma'), ('MySQL'), ('Database'),
+  ('Node.js'), ('Express'), ('Spring Boot'), ('Prisma'), ('MySQL'),
   ('Git'), ('Docker'), ('Postman'), ('Vercel'), ('Claude Code'),
   ('Web3'), ('Avalanche'), ('API design'), ('Obsidian'), ('Markdown'),
   ('Codex'), ('Make'), ('Google Sheets'), ('Gmail'),
@@ -257,7 +257,7 @@ INSERT INTO skill VALUES
   ('Backend', 'Express', 2),
   ('Backend', 'Spring Boot', 3),
   ('Backend', 'Prisma', 4),
-  ('Backend', 'Database', 5),
+  ('Backend', 'MySQL', 5),
   ('Tools', 'Git', 1),
   ('Tools', 'Docker', 2),
   ('Tools', 'Postman', 3),
