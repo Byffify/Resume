@@ -1,15 +1,24 @@
-import { Link } from "react-router";
+import { Fragment } from "react";
+import type { Profile } from "../content/index.ts";
+import "./shell.css";
 
-export function Footer({ name, updatedLabel }: { name: string; updatedLabel: string }) {
+export function Footer({ profile }: { profile: Profile }) {
   return (
-    <footer className="mx-auto max-w-[1080px] px-4 pb-12 md:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
-        <p>
-          © 2026 {name} · {updatedLabel}
-        </p>
-        <Link to="/design-system" className="hover:text-ink">
-          Design system
-        </Link>
+    <footer className="footer">
+      <div className="wrap">
+        <span>
+          © 2026 {profile.name} · {profile.updatedLabel} · Icons: Simple Icons
+        </span>
+        <span>
+          {profile.links.map((link, index) => (
+            <Fragment key={link.href}>
+              {index > 0 && " · "}
+              <a className="link-draw" href={link.href} target="_blank" rel="noreferrer">
+                {link.label}
+              </a>
+            </Fragment>
+          ))}
+        </span>
       </div>
     </footer>
   );

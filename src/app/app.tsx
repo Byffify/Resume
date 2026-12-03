@@ -2,17 +2,16 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import { portfolio } from "../content/index.ts";
-import { ThemeProvider } from "../theme/index.ts";
-import { AboutPage } from "../pages/about/index.ts";
 import { DesignSystemPage } from "../pages/design-system/index.ts";
 import { HomePage } from "../pages/home/index.ts";
 import { LearningPage } from "../pages/learning/index.ts";
 import { NotFoundPage } from "../pages/not-found/index.ts";
+import { GradualBlur } from "../react-bits/index.ts";
 import { Footer, SkipLink, TopNav } from "../shell/index.ts";
 
 function Page({ children }: { children: ReactNode }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
       {children}
     </motion.div>
   );
@@ -28,7 +27,7 @@ function useScrollOnNavigate() {
     let frame = 0;
     const started = performance.now();
     const seek = () => {
-      const target = document.getElementById(hash.slice(1));
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (target) target.scrollIntoView();
       else if (performance.now() - started < 1500) frame = requestAnimationFrame(seek);
     };
@@ -48,26 +47,24 @@ function Site() {
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Page><HomePage portfolio={portfolio} /></Page>} />
-            <Route path="/about" element={<Page><AboutPage portfolio={portfolio} /></Page>} />
             <Route path="/learning/:slug" element={<Page><LearningPage portfolio={portfolio} /></Page>} />
             <Route path="/design-system" element={<Page><DesignSystemPage /></Page>} />
             <Route path="*" element={<Page><NotFoundPage /></Page>} />
           </Routes>
         </AnimatePresence>
       </main>
-      <Footer name={portfolio.profile.name} updatedLabel={portfolio.profile.updatedLabel} />
+      <Footer profile={portfolio.profile} />
+      <GradualBlur target="page" position="bottom" height="6rem" strength={2} layers={8} tint="rgba(246, 245, 244, 0.6)" autoHide zIndex={40} />
     </>
   );
 }
 
 export function App() {
   return (
-    <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <BrowserRouter>
-          <Site />
-        </BrowserRouter>
-      </MotionConfig>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <Site />
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
