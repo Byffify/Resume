@@ -178,7 +178,7 @@ INSERT INTO link (scope, label, href, sort) VALUES
 INSERT INTO tech (name) VALUES
   ('TypeScript'), ('JavaScript'), ('Python'), ('Java'), ('SQL'), ('HTML/CSS'),
   ('React'), ('Vue.js'), ('Tailwind CSS'), ('Figma'),
-  ('Node.js'), ('Express'), ('Spring Boot'), ('Prisma'), ('MySQL'),
+  ('Node.js'), ('Express'), ('Spring Boot'), ('Prisma'), ('MySQL'), ('Database'),
   ('Git'), ('Docker'), ('Postman'), ('Vercel'), ('Claude Code'),
   ('Web3'), ('Avalanche'), ('API design'), ('Obsidian'), ('Markdown'),
   ('Codex'), ('Make'), ('Google Sheets'), ('Gmail'),
@@ -257,7 +257,7 @@ INSERT INTO skill VALUES
   ('Backend', 'Express', 2),
   ('Backend', 'Spring Boot', 3),
   ('Backend', 'Prisma', 4),
-  ('Backend', 'MySQL', 5),
+  ('Backend', 'Database', 5),
   ('Tools', 'Git', 1),
   ('Tools', 'Docker', 2),
   ('Tools', 'Postman', 3),
@@ -279,15 +279,21 @@ INSERT INTO event VALUES
   ('kbtg-meetup-2026', '2026-11', 'KBTG Meetup: Building What Matters', 'Seminar', 'Product in the AI era',
    'Attendee',
    'Panel with KBTG, Fastwork and Paypers AI on building features that serve both users and the business when AI makes building fast.', 1),
+  ('poteto-pstack-2026', '2026-11', 'Poteto on shipping thousands of PRs a month at SpaceX', 'Seminar', 'Coding with AI agents',
+   'Attendee (online)',
+   'Matt Pocock''s live stream with Poteto, creator of pstack, on running coding agents that ship about 2,500 pull requests a month.', 2),
+  ('9arm-podcast-ck-2026', '2026-11', '9arm on how AI is changing software engineering', 'Seminar', 'AI and software careers',
+   'Attendee (online)',
+   'CK Cheong''s podcast, episode 50, with 9arm on AI hardware, the AI bubble, and what AI means for software engineers.', 3),
   ('u-hackathon-2026', '2026-10', 'U-Hackathon 2026', 'Competition', 'Web3',
    'Team of four; built KEEPHUB (UX/UI spec, API contract, React frontend)',
-   'KEEPHUB is a marketplace for selling source code on Avalanche.', 2),
+   'KEEPHUB is a marketplace for selling source code on Avalanche.', 4),
   ('unihack-2026', '2026-08', 'UniHack 2026', 'Competition', 'AI and Safety Challenge',
    'First-round qualifier',
-   'Passed the first round out of 462 teams (1,698 people). Owned the situation analysis, decision model, go-to-market plan and app screens.', 3),
+   'Passed the first round out of 462 teams (1,698 people). Owned the situation analysis, decision model, go-to-market plan and app screens.', 5),
   ('case-discovery-2026', '2026-04', 'Chulalongkorn Case Discovery 2026', 'Competition', 'University Track',
    'First-round submission',
-   'Business case on MK Restaurants. Wrote the first five pages: the crisis, market mapping, the Gen Z and millennial persona, and the executive summary.', 4);
+   'Business case on MK Restaurants. Wrote the first five pages: the crisis, market mapping, the Gen Z and millennial persona, and the executive summary.', 6);
 
 INSERT INTO event_link VALUES
   ('u-hackathon-2026', 'Project', '#keephub', 1),
@@ -307,7 +313,19 @@ INSERT INTO event_takeaway VALUES
   ('kbtg-meetup-2026', 'Settle feature debates with the North Star metric, ship, and cut what nobody uses. Users touch about 20% of features.', 4),
   ('kbtg-meetup-2026', 'Teams turn super T-shaped: at Paypers, ten people serve thousands of businesses because designers and QA also ship code.', 5),
   ('kbtg-meetup-2026', 'The hard part is no longer tools but the cognitive load of reviewing everything AI produces.', 6),
-  ('kbtg-meetup-2026', 'Obviously-AI work gets rejected on instinct. Taste, care for detail, and your own strengths still set a product apart.', 7);
+  ('kbtg-meetup-2026', 'Obviously-AI work gets rejected on instinct. Taste, care for detail, and your own strengths still set a product apart.', 7),
+  ('poteto-pstack-2026', 'Build trust in agents one rung at a time. The more you can trust their output, the bigger the work you hand over and the more agents you can run at once.', 1),
+  ('poteto-pstack-2026', 'Run a Michelin kitchen, not a software factory. The engineer''s main job becomes preparing the environment: skills, tools and the code itself. Every dish still carries your name.', 2),
+  ('poteto-pstack-2026', 'If you pick one skill, pick verification. An agent that can run the app, click through it and read its own traces can improve its work, and that is what makes the loop real.', 3),
+  ('poteto-pstack-2026', 'Make code hard to write wrong. Each time an agent slips, turn the mistake into a lint rule or a constraint in the code, so the next agent hits the rule instead of having to remember it.', 4),
+  ('poteto-pstack-2026', 'Split the inner loop, agents coding toward a goal, from the outer loop, bug reports arriving from Slack, Linear or X. A coordinator agent hands the work to sub-agents, and much of the 2,500 PRs a month is gardening, not new features.', 5),
+  ('poteto-pstack-2026', 'Spot-check instead of reviewing every PR. When several agents make the same mistake, fix the environment, not the agent. Letting agents merge still has no clear answer for work that is hard to verify or undo, like medicine or finance.', 6),
+  ('poteto-pstack-2026', 'A skill is just a workflow written in words. Have an agent read your old chats, find what you keep correcting or repeating, and turn it into a skill or a lint rule.', 7),
+  ('9arm-podcast-ck-2026', 'A CPU can do everything; a GPU does one thing, multiplying numbers, massively in parallel. Chips built only for AI are faster and cheaper, but a GPU is the safer bet because it still has other uses if the AI bubble pops.', 1),
+  ('9arm-podcast-ck-2026', 'An LLM predicts the next word so well that it looks smart, yet it still miscounts letters. AGI is not close: internet data is nearly used up, real-world data is hard to collect, and AI lacks the curiosity to ask back.', 2),
+  ('9arm-podcast-ck-2026', 'Money is circling among a few big players such as OpenAI, AMD, Nvidia and Oracle, which is worrying. If the bubble bursts, AI should recover like after the dot-com crash, because the data centers and power plants remain useful.', 3),
+  ('9arm-podcast-ck-2026', 'AI now writes in a minute the scripts that used to take three hours, and can replace much junior and mid-level work. What stays human is system design, steering AI the right way, and catching it when it is wrong.', 4),
+  ('9arm-podcast-ck-2026', 'Students should build real projects with AI, then take them apart to see how they work. Aim for large, nation-scale systems, and being a generalist keeps more doors open in the long run.', 5);
 
 INSERT INTO event_credit VALUES
   ('kbtg-meetup-2026', 'KBTG', 'https://www.facebook.com/share/p/1LkfNqUad8/');

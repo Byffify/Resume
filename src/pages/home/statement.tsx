@@ -1,23 +1,9 @@
 import { useRef, useState } from "react";
 import type { Portfolio } from "../../content/index.ts";
-import { AnimatedContent } from "../../react-bits/index.ts";
 import { useInViewOnce } from "./hooks.ts";
 import { iconOf, orbitStack } from "./look.ts";
 
 const ORBIT_SECONDS = 48;
-
-function proofPoints(portfolio: Portfolio) {
-  const projectStat = (slug: string) => {
-    const project = portfolio.projects.find((entry) => entry.slug === slug);
-    return project?.highlight?.kind === "stat" ? { value: project.highlight.value, title: project.title, label: project.highlight.label } : null;
-  };
-  const teaching = portfolio.experience.find((entry) => entry.stat);
-  return [
-    projectStat("khonnai"),
-    teaching?.stat ? { value: teaching.stat.value, title: teaching.title.split(",")[0] ?? teaching.title, label: teaching.stat.label } : null,
-    projectStat("second-brain"),
-  ].filter((point) => point !== null);
-}
 
 export function Statement({ portfolio }: { portfolio: Portfolio }) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -46,15 +32,6 @@ export function Statement({ portfolio }: { portfolio: Portfolio }) {
           {paused ? "▶" : "❚❚"}
         </button>
       </div>
-      <AnimatedContent className="cols3" distance={40} duration={0.7} stagger={0.1}>
-        {proofPoints(portfolio).map((point) => (
-          <div key={point.title}>
-            <p className="n">{point.value}</p>
-            <h3>{point.title}</h3>
-            <p>{point.label}</p>
-          </div>
-        ))}
-      </AnimatedContent>
     </section>
   );
 }
