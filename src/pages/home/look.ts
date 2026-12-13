@@ -60,6 +60,3 @@ export function iconOf(name: string): string | null {
   const slug = iconSlugs[name];
   return slug ? `https://cdn.simpleicons.org/${slug}` : null;
 }
-
-export const dockStack = ["React", "TypeScript", "Node.js", "MySQL", "Docker"] as const;
-export const orbitStack = ["React", "TypeScript", "Node.js", "Express", "Prisma", "MySQL", "Docker", "Figma"] as const;

@@ -16,6 +16,21 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
   );
 }
 
+function PlayPause({ playing }: { playing: boolean }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      {playing ? (
+        <>
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
+        </>
+      ) : (
+        <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+      )}
+    </svg>
+  );
+}
+
 function Gallery({ photos }: { photos: { src: string; alt: string }[] }) {
   const track = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion() ?? false;
@@ -87,7 +102,9 @@ function OrbitCarousel({ items, renderCard }: { items: LearningItem[]; renderCar
   const camera = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const control = useRef<CarouselControl | null>(null);
+  const stoppedRef = useRef(false);
   const [active, setActive] = useState(0);
+  const [stopped, setStopped] = useState(false);
 
   useEffect(() => {
     const parts = [root.current, view.current, stage.current, camera.current, ring.current];
@@ -97,11 +114,19 @@ function OrbitCarousel({ items, renderCard }: { items: LearningItem[]; renderCar
     const cards = slots.map((slot) => slot.firstElementChild).filter((node): node is HTMLElement => node instanceof HTMLElement);
     const mounted = mountCarousel({ root: rootEl, view: viewEl, stage: stageEl, camera: cameraEl, ring: ringEl, slots, cards }, GAP, setActive);
     control.current = mounted;
+    mounted.setStopped(stoppedRef.current);
     return () => {
       mounted.destroy();
       control.current = null;
     };
   }, [items]);
+
+  const toggleStopped = () => {
+    const next = !stopped;
+    stoppedRef.current = next;
+    setStopped(next);
+    control.current?.setStopped(next);
+  };
 
   const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -129,6 +154,9 @@ function OrbitCarousel({ items, renderCard }: { items: LearningItem[]; renderCar
         </span>
         <button type="button" className="gal-btn" aria-label="Next card" onClick={() => control.current?.step(1)}>
           <Chevron direction="right" />
+        </button>
+        <button type="button" className="gal-btn cc-toggle" aria-label={stopped ? "Play the carousel" : "Pause the carousel"} onClick={toggleStopped}>
+          <PlayPause playing={!stopped} />
         </button>
       </div>
     </div>

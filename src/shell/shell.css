@@ -14,5 +14,6 @@
 
   @media (max-width: 480px) {
     .nav-link { padding: 8px 10px; }
+    .nav-link.home { display: none; }
   }
 }

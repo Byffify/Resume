@@ -6,7 +6,6 @@ import { DesignSystemPage } from "../pages/design-system/index.ts";
 import { HomePage } from "../pages/home/index.ts";
 import { LearningPage } from "../pages/learning/index.ts";
 import { NotFoundPage } from "../pages/not-found/index.ts";
-import { GradualBlur } from "../react-bits/index.ts";
 import { Footer, SkipLink, TopNav } from "../shell/index.ts";
 
 function Page({ children }: { children: ReactNode }) {
@@ -54,7 +53,6 @@ function Site() {
         </AnimatePresence>
       </main>
       <Footer profile={portfolio.profile} />
-      <GradualBlur target="page" position="bottom" height="6rem" strength={2} layers={8} tint="rgba(246, 245, 244, 0.6)" autoHide zIndex={40} />
     </>
   );
 }

@@ -84,7 +84,9 @@ export function CompetitionsSection({ events }: { events: PortfolioEvent[] }) {
   );
 }
 
-export function ToolboxSection({ skills }: { skills: SkillGroup[] }) {
+const platforms: Record<string, string> = { "www.coursera.org": "Coursera" };
+
+export function ToolboxSection({ skills, certifications }: { skills: SkillGroup[]; certifications: Certification[] }) {
   return (
     <Section id="toolbox" title="Toolbox" tone="blue">
       <Triad className="triad toolbox">
@@ -104,27 +106,21 @@ export function ToolboxSection({ skills }: { skills: SkillGroup[] }) {
             </div>
           </div>
         ))}
-      </Triad>
-    </Section>
-  );
-}
-
-const platforms: Record<string, string> = { "www.coursera.org": "Coursera" };
-
-export function CertificatesSection({ certifications }: { certifications: Certification[] }) {
-  return (
-    <Section id="certificates" title="Certificates" tone="">
-      <Triad>
-        {certifications.map((cert) => (
-          <div key={cert.slug}>
-            <h3>{cert.title}</h3>
-            <p>{cert.issuer}</p>
-            <p className="meta3">{[formatMonth(cert.date), platforms[new URL(cert.href).hostname], cert.credentialId].filter(Boolean).join(" · ")}</p>
-            <p className="links3">
-              <OutLink href={cert.href}>View credential</OutLink>
-            </p>
+        {certifications.length > 0 && (
+          <div>
+            <h3>Certificates</h3>
+            <ul className="certs">
+              {certifications.map((cert) => (
+                <li key={cert.slug}>
+                  <a className="link-draw" href={cert.href} target="_blank" rel="noreferrer">
+                    {cert.title} ↗
+                  </a>
+                  <span>{[cert.issuer, platforms[new URL(cert.href).hostname], formatMonth(cert.date)].filter(Boolean).join(" · ")}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        ))}
+        )}
       </Triad>
     </Section>
   );
