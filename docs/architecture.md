@@ -5,12 +5,12 @@ A personal portfolio in React + TypeScript + Vite + SQLite, deployed as a static
 ## Pages (React Router)
 | Path | Page | Folder |
 |---|---|---|
-| `/` | Hero with lanyard card, workspace window, statement and orbit, Projects hub, Experience, Competitions, Learning carousel, Toolbox, Certificates | `src/pages/home` |
+| `/` | Hero with lanyard card, one-line statement, Projects hub, Experience, Competitions, Learning carousel, Toolbox (with certificates), Contact | `src/pages/home` |
 | `/learning/:slug` | One seminar, article or note | `src/pages/learning` |
 | `/design-system` | Living design system: colors, type, fonts, shapes, components | `src/pages/design-system` |
 | `*` | 404 | `src/pages/not-found` |
 
-The nav has Home, Projects, Toolbox and Resume (the Drive PDF). `vercel.json` rewrites every path to `index.html`; static files win first.
+The nav has Home, Projects, Toolbox, Contact and Resume (the Drive PDF). Contact shows the profile email with a copy button, LinkedIn and the resume. `vercel.json` rewrites every path to `index.html`; static files win first.
 
 ## Content: SQLite as the source of truth, read at build time
 - `data/portfolio.sql` holds the schema and all content. `vite/sqlite-content.ts` runs it in `node:sqlite` and serves `virtual:portfolio` as JSON.
@@ -24,15 +24,14 @@ The nav has Home, Projects, Toolbox and Resume (the Drive PDF). `vercel.json` re
 - Shared classes (`.wrap`, `.btn*`, `.pill-word`, `.tag`, `.link-draw`) are in `src/styles.css`. Page CSS is per folder: `src/shell/shell.css` and `src/pages/home/home.css`.
 - Fonts: Inter for everything, Source Serif 4 for project stat labels. Instrument Serif, Mynerve and JetBrains Mono remain for the learning and design-system pages.
 - `src/pages/home/look.ts` holds per-project colors, tag tones, short highlight labels and Simple Icons slugs.
-- `src/react-bits/` holds AnimatedContent, GradualBlur and Lanyard (three.js, lazy-loaded) from React Bits, typed as TSX.
+- `src/react-bits/` holds AnimatedContent and Lanyard (three.js, lazy-loaded) from React Bits, typed as TSX.
 
 ## Motion
 - Hero copy rises in; the lanyard card swings in on load.
-- The workspace window replays its build-up every 9 seconds, with a pause button.
-- The statement turns from gray to ink once in view; tech icons orbit the profile card, with a pause button.
-- Grids rise in with GSAP ScrollTrigger (AnimatedContent). A page-wide blur fades the bottom edge (GradualBlur).
+- The statement line under the hero turns from gray to ink once in view.
+- Grids rise in with GSAP ScrollTrigger (AnimatedContent).
 - Projects: picking a project redraws SVG wires with a pulse into the detail card. `#<project-slug>` in the URL selects that project.
-- Learning: a 3D orbit carousel (`carousel-engine.ts`) at 900px and up; a plain grid below that or with reduced motion.
+- Learning: a 3D orbit carousel (`carousel-engine.ts`) at 900px and up; a plain grid below that or with reduced motion. It cruises until hovered, focused from the keyboard, dragged or paused with its play/pause button.
 - `prefers-reduced-motion` turns movement off and never hides content.
 
 ## Content rule

@@ -16,6 +16,7 @@ export interface CarouselParts {
 
 export interface CarouselControl {
   step: (direction: number) => void;
+  setStopped: (stopped: boolean) => void;
   destroy: () => void;
 }
 
@@ -46,6 +47,8 @@ export function mountCarousel({ root, view, stage, camera, ring, slots, cards }:
     press: null as Press | null,
     drag: false,
     hover: false,
+    focused: false,
+    stopped: false,
     pointer: { inside: false, x: 0, y: 0 },
     yaw: 0,
     pitch: 0,
@@ -104,7 +107,7 @@ export function mountCarousel({ root, view, stage, camera, ring, slots, cards }:
         st.introDone = true;
       }
     }
-    const paused = st.hover || st.drag || now < st.holdUntil;
+    const paused = st.hover || st.focused || st.stopped || st.drag || now < st.holdUntil;
     const cruise = !paused && st.introDone ? CC.speed * st.dir : 0;
     let busy = st.introStart !== null || st.drag || !st.introDone;
     if (st.drag || st.introStart !== null) {
@@ -309,6 +312,17 @@ export function mountCarousel({ root, view, stage, camera, ring, slots, cards }:
     event.preventDefault();
   };
 
+  const onFocusIn = (event: FocusEvent) => {
+    if (!(event.target instanceof Element) || !event.target.matches(":focus-visible")) return;
+    st.focused = true;
+    wake();
+  };
+  const onFocusOut = (event: FocusEvent) => {
+    if (event.relatedTarget instanceof Node && root.contains(event.relatedTarget)) return;
+    st.focused = false;
+    wake();
+  };
+
   view.addEventListener("pointerdown", onPointerDown);
   view.addEventListener("pointermove", onPointerMove);
   view.addEventListener("pointerup", onRelease);
@@ -317,12 +331,18 @@ export function mountCarousel({ root, view, stage, camera, ring, slots, cards }:
   view.addEventListener("pointerleave", onLeave);
   view.addEventListener("click", onClick, true);
   root.addEventListener("keydown", onKey);
+  root.addEventListener("focusin", onFocusIn);
+  root.addEventListener("focusout", onFocusOut);
 
   measure();
   render(performance.now());
 
   return {
     step: stepBy,
+    setStopped(stopped) {
+      st.stopped = stopped;
+      wake();
+    },
     destroy() {
       cancelAnimationFrame(raf);
       resize.disconnect();
@@ -336,6 +356,8 @@ export function mountCarousel({ root, view, stage, camera, ring, slots, cards }:
       view.removeEventListener("pointerleave", onLeave);
       view.removeEventListener("click", onClick, true);
       root.removeEventListener("keydown", onKey);
+      root.removeEventListener("focusin", onFocusIn);
+      root.removeEventListener("focusout", onFocusOut);
       for (const card of cards) card.style.height = "";
     },
   };

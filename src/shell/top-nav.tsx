@@ -7,7 +7,7 @@ export function TopNav({ profile }: { profile: Profile }) {
     <header className="nav">
       <div className="wrap">
         <nav className="nav-links" aria-label="Main">
-          <NavLink to="/" end className="nav-link">
+          <NavLink to="/" end className="nav-link home">
             Home
           </NavLink>
           <Link to="/#projects" className="nav-link">
@@ -15,6 +15,9 @@ export function TopNav({ profile }: { profile: Profile }) {
           </Link>
           <Link to="/#toolbox" className="nav-link">
             Toolbox
+          </Link>
+          <Link to="/#contact" className="nav-link">
+            Contact
           </Link>
         </nav>
         <div className="nav-end">
