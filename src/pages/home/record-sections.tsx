@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { Certification, Experience, PortfolioEvent, SkillGroup } from "../../content/index.ts";
-import { AnimatedContent } from "../../react-bits/index.ts";
 import { formatMonth } from "../../shell/index.ts";
 import { iconOf } from "./look.ts";
 
@@ -17,9 +16,7 @@ function Section({ id, title, tone, children }: { id: string; title: string; ton
 
 function Triad({ className = "triad", children }: { className?: string; children: ReactNode }) {
   return (
-    <AnimatedContent className={className} distance={40} duration={0.7} stagger={0.08}>
-      {children}
-    </AnimatedContent>
+    <div className={`${className} reveal`}>{children}</div>
   );
 }
 

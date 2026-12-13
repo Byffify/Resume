@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Profile } from "../../content/index.ts";
+import { GitHubMark } from "./projects.tsx";
 
 type CopyState = "idle" | "copied" | "failed";
 
@@ -12,6 +13,7 @@ const copyLabels: Record<CopyState, string> = {
 export function ContactSection({ profile }: { profile: Profile }) {
   const [copy, setCopy] = useState<CopyState>("idle");
   const linkedIn = profile.links.find((link) => link.label === "LinkedIn");
+  const gitHub = profile.links.find((link) => link.label === "GitHub");
   const [user, domain] = profile.email.split("@");
 
   useEffect(() => {
@@ -42,6 +44,12 @@ export function ContactSection({ profile }: { profile: Profile }) {
         <button className="btn btn-primary pill-cta" type="button" onClick={copyEmail}>
           {copyLabels[copy]}
         </button>
+        {gitHub && (
+          <a className="btn btn-gray pill-cta with-icon" href={gitHub.href} target="_blank" rel="noreferrer">
+            <GitHubMark />
+            GitHub ↗
+          </a>
+        )}
         {linkedIn && (
           <a className="btn btn-gray pill-cta" href={linkedIn.href} target="_blank" rel="noreferrer">
             LinkedIn ↗

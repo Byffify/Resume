@@ -2,29 +2,36 @@ import type { Project } from "../../content/index.ts";
 
 export type Tone = "neutral" | "yellow" | "blue" | "coral";
 
-interface ProjectLook {
-  color: string;
-  ink: string;
-  tone: Tone;
-  short: string;
-}
-
-const projectLooks: Record<string, ProjectLook> = {
-  khonnai: { color: "var(--marigold)", ink: "#000", tone: "yellow", short: "7/7 issues fixed" },
-  "course-registration": { color: "var(--midnight)", ink: "#fff", tone: "neutral", short: "9 study plans" },
-  keephub: { color: "var(--sky-wash)", ink: "#000", tone: "blue", short: "Spec → API → React" },
-  "second-brain": { color: "var(--coral)", ink: "#000", tone: "neutral", short: "24 sources" },
-  "two-cars-waitlist": { color: "var(--sky-tint)", ink: "#000", tone: "coral", short: "Webhook → Sheets → Gmail" },
+const projectTones: Record<string, Tone> = {
+  khonnai: "yellow",
+  keephub: "blue",
+  "two-cars-waitlist": "coral",
 };
 
-function highlightText(project: Project): string {
-  const highlight = project.highlight;
-  if (!highlight) return "";
-  return highlight.kind === "stat" ? `${highlight.value} ${highlight.label}` : highlight.steps.join(" → ");
+export function toneOf(project: Project): Tone {
+  return projectTones[project.slug] ?? "neutral";
 }
 
-export function lookOf(project: Project): ProjectLook {
-  return projectLooks[project.slug] ?? { color: "var(--sky-tint)", ink: "#000", tone: "neutral", short: highlightText(project) };
+const shots: Record<string, string> = {
+  khonnai: "/projects/khonnai.webp",
+  keephub: "/projects/keephub.webp",
+  "course-registration": "/projects/course-registration.webp",
+};
+
+export interface Shot {
+  src: string;
+  href: string;
+  host: string | null;
+}
+
+export function shotOf(project: Project): Shot | null {
+  const src = shots[project.slug];
+  const live = project.links.find((link) => link.label === "Live");
+  const code = project.links.find((link) => link.label === "Code");
+  if (!src) return null;
+  if (live) return { src, href: live.href, host: new URL(live.href).host };
+  if (code) return { src, href: code.href, host: null };
+  return null;
 }
 
 export function toneClass(tone: Tone): string {
